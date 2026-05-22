@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford Models — Classic Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ford-blue: #003087;
+            --ford-red: #CC0000;
+            --chrome: #C8C8C8;
+            --cream: #F5ECD7;
+            --dark-cream: #E8D9B8;
+            --gold: #C9A84C;
+            --dark: #1A1A1A;
+            --ink: #2C1810;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #1C1008;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(201,168,76,0.07) 50px),
+                repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(201,168,76,0.07) 50px);
+            font-family: 'Special Elite', serif;
+            color: var(--cream);
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(180deg, #0a1f5c 0%, #001f6b 60%, #000d3a 100%);
+            border-bottom: 6px double var(--gold);
+            padding: 0 0 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            display: block;
+            height: 8px;
+            background: repeating-linear-gradient(90deg, var(--ford-red) 0 30px, var(--cream) 30px 34px, var(--ford-red) 34px 64px);
+        }
+
+        .header-inner {
+            padding: 28px 20px 0;
+        }
+
+        .ford-oval {
+            display: inline-block;
+            border: 5px solid var(--gold);
+            border-radius: 50%;
+            padding: 10px 36px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #1a3a9e 30%, #0a205c 100%);
+            box-shadow: 0 0 0 2px rgba(201,168,76,0.4), inset 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .ford-oval span {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--cream);
+            letter-spacing: 6px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6), 0 0 20px rgba(201,168,76,0.3);
+        }
+
+        .tagline {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(22px, 4vw, 38px);
+            color: var(--cream);
+            letter-spacing: 3px;
+            margin-top: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: var(--chrome);
+            letter-spacing: 2px;
+            margin-top: 6px;
+            opacity: 0.8;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 18px;
+            padding: 0 40px;
+        }
+        .divider-line { flex: 1; max-width: 200px; height: 1px; background: var(--gold); opacity: 0.5; }
+        .divider-star { color: var(--gold); font-size: 18px; }
+
+        /* ── NAV BAR ── */
+        nav {
+            background: #0d0d0d;
+            border-bottom: 3px solid var(--gold);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--chrome);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--gold); }
+        nav .nav-sep { color: var(--gold); opacity: 0.4; }
+
+        /* ── CONTROLS ── */
+        .controls {
+            max-width: 1200px;
+            margin: 32px auto 0;
+            padding: 0 20px;
+        }
+
+        .section-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 7px 18px;
+            border: 2px solid rgba(201,168,76,0.45);
+            background: transparent;
+            color: var(--chrome);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .filter-btn::before, .filter-btn::after {
+            content: '';
+            position: absolute;
+            width: 6px; height: 6px;
+            border-color: var(--gold);
+            border-style: solid;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .filter-btn::before { top: -3px; left: -3px; border-width: 2px 0 0 2px; }
+        .filter-btn::after  { bottom: -3px; right: -3px; border-width: 0 2px 2px 0; }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--ford-blue);
+            color: var(--cream);
+            border-color: var(--gold);
+        }
+        .filter-btn:hover::before, .filter-btn:hover::after,
+        .filter-btn.active::before, .filter-btn.active::after { opacity: 1; }
+
+        .filter-btn.active { background: var(--ford-blue); }
+
+        .search-row {
+            margin-bottom: 24px;
+        }
+
+        .search-wrap {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            background: rgba(245,236,215,0.06);
+            border: 2px solid rgba(201,168,76,0.4);
+            color: var(--cream);
+            font-family: 'Special Elite', serif;
+            font-size: 15px;
+            padding: 10px 16px 10px 40px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-wrap input::placeholder { color: rgba(245,236,215,0.35); }
+        .search-wrap input:focus { border-color: var(--gold); }
+
+        .search-icon {
+            position: absolute;
+            left: 13px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            opacity: 0.6;
+            font-size: 15px;
+            pointer-events: none;
+        }
+
+        .stats-bar {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            opacity: 0.7;
+            margin-bottom: 28px;
+        }
+
+        /* ── DECADE SECTIONS ── */
+        .catalog {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .decade-section {
+            margin-bottom: 48px;
+        }
+
+        .decade-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .decade-badge {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--cream);
+            background: var(--ford-blue);
+            border: 3px solid var(--gold);
+            padding: 4px 20px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .decade-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+            opacity: 0.4;
+        }
+
+        .decade-count {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            opacity: 0.6;
+            white-space: nowrap;
+        }
+
+        /* ── TYPE GROUP ── */
+        .type-group {
+            margin-bottom: 24px;
+        }
+
+        .type-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--ford-red);
+            text-transform: uppercase;
+            padding: 4px 0;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(204,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .type-label::before {
+            content: '';
+            display: inline-block;
+            width: 4px; height: 14px;
+            background: var(--ford-red);
+        }
+
+        /* ── CARD GRID ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .car-card {
+            background: linear-gradient(160deg, rgba(245,236,215,0.08) 0%, rgba(245,236,215,0.04) 100%);
+            border: 1px solid rgba(201,168,76,0.25);
+            padding: 16px;
+            position: relative;
+            cursor: default;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ford-blue), var(--ford-red));
+        }
+
+        .car-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(201,168,76,0.6);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        .car-card::after {
+            content: '';
+            position: absolute;
+            bottom: 6px; right: 6px;
+            width: 8px; height: 8px;
+            border-right: 2px solid rgba(201,168,76,0.3);
+            border-bottom: 2px solid rgba(201,168,76,0.3);
+        }
+
+        .card-year {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            opacity: 0.7;
+            margin-bottom: 6px;
+        }
+
+        .card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .card-type-pill {
+            display: inline-block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 2px 10px;
+            border: 1px solid;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: rgba(245,236,215,0.55);
+            line-height: 1.5;
+        }
+
+        /* Type pill colors */
+        .pill-sedan       { color: #7EC8E3; border-color: rgba(126,200,227,0.4); }
+        .pill-coupe       { color: #A8E6CF; border-color: rgba(168,230,207,0.4); }
+        .pill-muscle-car  { color: #FF6B6B; border-color: rgba(255,107,107,0.4); }
+        .pill-sports-car  { color: #FFD700; border-color: rgba(255,215,0,0.4); }
+        .pill-truck       { color: #D4A574; border-color: rgba(212,165,116,0.4); }
+        .pill-suv         { color: #B5EAD7; border-color: rgba(181,234,215,0.4); }
+        .pill-van         { color: #C7B3E5; border-color: rgba(199,179,229,0.4); }
+        .pill-hatchback   { color: #FFDAC1; border-color: rgba(255,218,193,0.4); }
+        .pill-convertible { color: #FF9AA2; border-color: rgba(255,154,162,0.4); }
+        .pill-wagon       { color: #E2D0A2; border-color: rgba(226,208,162,0.4); }
+        .pill-electric    { color: #B5D5FF; border-color: rgba(181,213,255,0.4); }
+        .pill-electric-truck { color: #A8FFD8; border-color: rgba(168,255,216,0.4); }
+
+        /* ── NO RESULTS ── */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+        .no-results .nr-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+        .no-results p {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 3px;
+            color: var(--gold);
+            opacity: 0.5;
+            text-transform: uppercase;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #080808;
+            border-top: 6px double var(--gold);
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        footer p {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            opacity: 0.45;
+            text-transform: uppercase;
+        }
+
+        .footer-stripe {
+            height: 6px;
+            background: repeating-linear-gradient(90deg, var(--ford-blue) 0 20px, var(--ford-red) 20px 40px);
+            margin-top: 18px;
+            opacity: 0.6;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .ford-oval span { font-size: 36px; }
+            .decade-badge { font-size: 24px; padding: 4px 14px; }
+            .card-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 400px) {
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <div class="ford-oval"><span>FORD</span></div>
+        <p class="tagline">Est. 1903 &mdash; Henry Ford Motor Company</p>
+        <h1 class="header-title">Official Model Catalog</h1>
+        <p class="header-sub">Every Make &bull; Every Year &bull; Every Type</p>
+        <div class="divider">
+            <div class="divider-line"></div>
+            <div class="divider-star">&#9670;</div>
+            <div class="divider-star">&#9670;</div>
+            <div class="divider-star">&#9670;</div>
+            <div class="divider-line"></div>
+        </div>
+    </div>
+</header>
+
+<!-- NAV -->
+<nav>
+    <a href="/">Home</a>
+    <span class="nav-sep">|</span>
+    <a href="games.html">Games</a>
+    <span class="nav-sep">|</span>
+    <a href="ford.html" style="color:var(--gold)">Ford Catalog</a>
+</nav>
+
+<!-- CONTROLS -->
+<div class="controls">
+
+    <div class="search-row">
+        <div class="search-wrap">
+            <span class="search-icon">&#9906;</span>
+            <input type="text" id="searchInput" placeholder="Search model name...">
+        </div>
+    </div>
+
+    <p class="section-label">Filter by Era</p>
+    <div class="filter-row" id="decadeFilters"></div>
+
+    <p class="section-label">Filter by Type</p>
+    <div class="filter-row" id="typeFilters"></div>
+
+    <p class="stats-bar" id="statsBar">Loading catalog&hellip;</p>
+</div>
+
+<!-- CATALOG -->
+<div class="catalog" id="catalog">
+    <div class="no-results" id="noResults">
+        <div class="nr-icon">&#9676;</div>
+        <p>No models match your search</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; Ford Motor Company &mdash; All Models Listed for Historical Reference</p>
+    <p style="margin-top:8px;">"Quality is Job One" &mdash; Built Ford Tough</p>
+    <div class="footer-stripe"></div>
+</footer>
+
+<script>
+const MODELS = [
+    // ── 1940s ──
+    { name:"Ford Super Deluxe", year:1946, decade:"1940s", type:"Sedan", desc:"Post-war civilian production revival with V8 power." },
+    { name:"Ford Sportsman", year:1946, decade:"1940s", type:"Convertible", desc:"Rare wood-bodied convertible built in limited numbers." },
+    { name:"Ford Deluxe Coupe", year:1940, decade:"1940s", type:"Coupe", desc:"Classic flathead V8 coupe, a hot-rodder favorite." },
+
+    // ── 1950s ──
+    { name:"Ford Country Squire", year:1950, decade:"1950s", type:"Wagon", desc:"Iconic woodgrain-sided family wagon." },
+    { name:"Ford Crestline Victoria", year:1952, decade:"1950s", type:"Coupe", desc:"Two-tone hardtop that set the styling standard." },
+    { name:"Ford Sunliner", year:1953, decade:"1950s", type:"Convertible", desc:"Full-size convertible with the Mileage Maker inline-six." },
+    { name:"Ford Thunderbird", year:1955, decade:"1950s", type:"Sports Car", desc:"The original 'personal luxury car', a two-seat icon." },
+    { name:"Ford Fairlane", year:1955, decade:"1950s", type:"Sedan", desc:"Named after Henry Ford's estate; defined 1950s excess." },
+    { name:"Ford Custom 300", year:1957, decade:"1950s", type:"Sedan", desc:"Entry-level full-size with classic fin styling." },
+    { name:"Ford Skyliner", year:1957, decade:"1950s", type:"Convertible", desc:"World's first production car with a retractable hardtop." },
+    { name:"Ford Ranch Wagon", year:1958, decade:"1950s", type:"Wagon", desc:"Affordable family hauler on the full-size platform." },
+
+    // ── 1960s ──
+    { name:"Ford Galaxie 500", year:1960, decade:"1960s", type:"Sedan", desc:"Full-size prestige sedan dominating NASCAR in its era." },
+    { name:"Ford Econoline", year:1961, decade:"1960s", type:"Van", desc:"Pioneering cab-over van that created the segment." },
+    { name:"Ford Falcon", year:1960, decade:"1960s", type:"Sedan", desc:"Compact pioneer that challenged import competition." },
+    { name:"Ford Thunderbird (4-seat)", year:1961, decade:"1960s", type:"Sedan", desc:"Grew into a four-seat luxury cruiser." },
+    { name:"Ford Fairlane 500", year:1962, decade:"1960s", type:"Coupe", desc:"Mid-size muscle with the hi-po 289 V8." },
+    { name:"Ford Mustang", year:1964, decade:"1960s", type:"Muscle Car", desc:"The original pony car that launched a generation." },
+    { name:"Ford GT40", year:1964, decade:"1960s", type:"Sports Car", desc:"Le Mans legend built to beat Ferrari — and it did." },
+    { name:"Ford Bronco", year:1966, decade:"1960s", type:"SUV", desc:"Early 4x4 rival to Jeep CJ; cult classic status." },
+    { name:"Ford Shelby GT500", year:1967, decade:"1960s", type:"Muscle Car", desc:"Carroll Shelby's 428 Cobra Jet monster." },
+    { name:"Ford Torino", year:1968, decade:"1960s", type:"Muscle Car", desc:"Mid-size muscle made famous in Starsky & Hutch." },
+    { name:"Ford F-100", year:1961, decade:"1960s", type:"Truck", desc:"Twin I-Beam front suspension made it a benchmark." },
+    { name:"Ford Ranchero", year:1966, decade:"1960s", type:"Truck", desc:"Car-based unibody pickup — the original 'ute'." },
+
+    // ── 1970s ──
+    { name:"Ford Mustang Mach 1", year:1970, decade:"1970s", type:"Muscle Car", desc:"Shaker hood scoop, 428 Super Cobra Jet terror." },
+    { name:"Ford Maverick", year:1970, decade:"1970s", type:"Coupe", desc:"Compact budget coupe that outsold the Mustang." },
+    { name:"Ford Pinto", year:1971, decade:"1970s", type:"Hatchback", desc:"Subcompact economy car of the fuel-crisis era." },
+    { name:"Ford Gran Torino", year:1972, decade:"1970s", type:"Muscle Car", desc:"Fastback muscle icon; last of the true big-block Fords." },
+    { name:"Ford Elite", year:1974, decade:"1970s", type:"Coupe", desc:"Personal luxury coupe bridging Torino and Thunderbird." },
+    { name:"Ford Granada", year:1975, decade:"1970s", type:"Sedan", desc:"Compact executive with European styling influences." },
+    { name:"Ford F-150", year:1975, decade:"1970s", type:"Truck", desc:"The nameplate that would become America's best-seller." },
+    { name:"Ford LTD II", year:1977, decade:"1970s", type:"Sedan", desc:"Downsized mid-size replacing the full-size Torino." },
+    { name:"Ford Pinto Runabout", year:1971, decade:"1970s", type:"Hatchback", desc:"Three-door variant of the economy Pinto." },
+    { name:"Ford Ranchero 500", year:1972, decade:"1970s", type:"Truck", desc:"Gran Torino-based Ranchero with optional 429 V8." },
+
+    // ── 1980s ──
+    { name:"Ford Crown Victoria", year:1980, decade:"1980s", type:"Sedan", desc:"Full-size body-on-frame icon of police fleets." },
+    { name:"Ford Thunderbird (8th Gen)", year:1980, decade:"1980s", type:"Coupe", desc:"Aerodynamic downsizing; turbo-four option." },
+    { name:"Ford Escort", year:1981, decade:"1980s", type:"Hatchback", desc:"Front-drive small car replacing the aging Pinto." },
+    { name:"Ford EXP", year:1982, decade:"1980s", type:"Coupe", desc:"Two-seat sports coupe on Escort underpinnings." },
+    { name:"Ford Ranger", year:1983, decade:"1980s", type:"Truck", desc:"Compact pickup filling the gap below the F-150." },
+    { name:"Ford Bronco II", year:1983, decade:"1980s", type:"SUV", desc:"Compact SUV cousin of the Ranger." },
+    { name:"Ford Mustang GT", year:1982, decade:"1980s", type:"Muscle Car", desc:"5.0 HO V8 reignited pony-car enthusiasm." },
+    { name:"Ford Tempo", year:1984, decade:"1980s", type:"Sedan", desc:"Aerodynamic compact replacing the Fairmont." },
+    { name:"Ford Taurus", year:1986, decade:"1980s", type:"Sedan", desc:"Aerodynamic revolution that saved Ford in the '80s." },
+    { name:"Ford Aerostar", year:1986, decade:"1980s", type:"Van", desc:"Ford's first minivan; rear-wheel-drive setup." },
+    { name:"Ford Mustang SVO", year:1984, decade:"1980s", type:"Muscle Car", desc:"Turbocharged, intercooled, European-sport alternative." },
+    { name:"Ford LTD Crown Victoria", year:1983, decade:"1980s", type:"Sedan", desc:"Final iteration of the true full-size Ford." },
+
+    // ── 1990s ──
+    { name:"Ford Explorer", year:1991, decade:"1990s", type:"SUV", desc:"SUV boom catalyst; America's top-selling 4x4." },
+    { name:"Ford Mustang (SN95)", year:1994, decade:"1990s", type:"Muscle Car", desc:"All-new platform restoring classic pony-car proportions." },
+    { name:"Ford Mustang Cobra", year:1993, decade:"1990s", type:"Muscle Car", desc:"SVT performance halo with 32-valve Cobra engine." },
+    { name:"Ford Taurus SHO", year:1992, decade:"1990s", type:"Sedan", desc:"Yamaha V6 sleeper that shocked sports cars." },
+    { name:"Ford Probe GT", year:1993, decade:"1990s", type:"Coupe", desc:"Mazda-based sport coupe with 2.5L V6." },
+    { name:"Ford F-250 Super Duty", year:1999, decade:"1990s", type:"Truck", desc:"Heavy-duty pickup reborn on its own dedicated platform." },
+    { name:"Ford Expedition", year:1997, decade:"1990s", type:"SUV", desc:"Full-size SUV successor to the full-size Bronco." },
+    { name:"Ford Contour", year:1995, decade:"1990s", type:"Sedan", desc:"Euro-market Mondeo brought to America." },
+    { name:"Ford Windstar", year:1995, decade:"1990s", type:"Van", desc:"Front-wheel-drive minivan replacing the Aerostar." },
+    { name:"Ford Focus", year:1999, decade:"1990s", type:"Hatchback", desc:"European-engineered compact with best-in-class dynamics." },
+    { name:"Ford Escort ZX2", year:1998, decade:"1990s", type:"Coupe", desc:"Hot coupe version of the Escort platform." },
+    { name:"Ford Crown Victoria P71", year:1998, decade:"1990s", type:"Sedan", desc:"Police Interceptor version, beloved by law enforcement." },
+
+    // ── 2000s ──
+    { name:"Ford Mustang Bullitt", year:2001, decade:"2000s", type:"Muscle Car", desc:"Tribute to the 1968 Bullitt movie Mustang." },
+    { name:"Ford Escape", year:2001, decade:"2000s", type:"SUV", desc:"Compact crossover that helped invent the segment." },
+    { name:"Ford Focus SVT", year:2002, decade:"2000s", type:"Hatchback", desc:"Euro-tuned hot hatch with 170 hp." },
+    { name:"Ford GT", year:2004, decade:"2000s", type:"Sports Car", desc:"Supercharged V8 supercar honoring the GT40 legacy." },
+    { name:"Ford Freestyle", year:2005, decade:"2000s", type:"SUV", desc:"Crossover wagon blending car comfort and AWD." },
+    { name:"Ford Five Hundred", year:2005, decade:"2000s", type:"Sedan", desc:"Front-wheel-drive full-size sedan with Volvo roots." },
+    { name:"Ford Fusion", year:2006, decade:"2000s", type:"Sedan", desc:"Mid-size sedan that revitalized Ford's car lineup." },
+    { name:"Ford Edge", year:2007, decade:"2000s", type:"SUV", desc:"Car-based crossover targeting the Nissan Murano." },
+    { name:"Ford Shelby GT500 (S197)", year:2007, decade:"2000s", type:"Muscle Car", desc:"500 hp supercharged V8 returned Shelby name to Mustang." },
+    { name:"Ford Flex", year:2009, decade:"2000s", type:"SUV", desc:"Retro-styled three-row crossover with EcoBoost option." },
+    { name:"Ford Transit Connect", year:2010, decade:"2000s", type:"Van", desc:"Compact cargo van from the European market." },
+    { name:"Ford F-150 Raptor", year:2010, decade:"2000s", type:"Truck", desc:"SVT Baja-prepped off-road performance truck." },
+
+    // ── 2010s ──
+    { name:"Ford Explorer (5th Gen)", year:2011, decade:"2010s", type:"SUV", desc:"Unibody crossover replacing the body-on-frame model." },
+    { name:"Ford Fiesta", year:2011, decade:"2010s", type:"Hatchback", desc:"Subcompact with European sport credentials." },
+    { name:"Ford Mustang Boss 302", year:2012, decade:"2010s", type:"Muscle Car", desc:"Track-focused homage to the 1969-70 Boss 302." },
+    { name:"Ford Fusion Hybrid", year:2013, decade:"2010s", type:"Sedan", desc:"47 mpg sedan rivaling Japanese hybrids." },
+    { name:"Ford Shelby GT350", year:2015, decade:"2010s", type:"Muscle Car", desc:"Flat-plane crank 526 hp V8 — the GT350 reborn." },
+    { name:"Ford GT (2nd Gen)", year:2017, decade:"2010s", type:"Sports Car", desc:"Carbon-fiber EcoBoost supercar; Le Mans class winner." },
+    { name:"Ford F-150 (aluminum)", year:2015, decade:"2010s", type:"Truck", desc:"Military-grade aluminum body cut 700 lb of weight." },
+    { name:"Ford Transit", year:2015, decade:"2010s", type:"Van", desc:"Full-size cargo van replacing the Econoline/E-Series." },
+    { name:"Ford EcoSport", year:2018, decade:"2010s", type:"SUV", desc:"Subcompact crossover for urban markets." },
+    { name:"Ford Mustang Shelby GT500", year:2019, decade:"2010s", type:"Muscle Car", desc:"760 hp supercharged 5.2L V8 — most powerful Mustang ever." },
+    { name:"Ford Edge ST", year:2019, decade:"2010s", type:"SUV", desc:"First ST-badged SUV with 335 hp EcoBoost V6." },
+
+    // ── 2020s ──
+    { name:"Ford Bronco (7th Gen)", year:2021, decade:"2020s", type:"SUV", desc:"Off-road icon resurrected after a 25-year absence." },
+    { name:"Ford Bronco Sport", year:2021, decade:"2020s", type:"SUV", desc:"Bronco-inspired compact crossover with off-road chops." },
+    { name:"Ford Mustang Mach-E", year:2021, decade:"2020s", type:"Electric", desc:"All-electric SUV carrying the Mustang badge." },
+    { name:"Ford F-150 Lightning", year:2022, decade:"2020s", type:"Electric Truck", desc:"Electric F-150 with frunk storage and 580 hp." },
+    { name:"Ford Maverick Pickup", year:2022, decade:"2020s", type:"Truck", desc:"Hybrid-standard compact pickup; 40 mpg city." },
+    { name:"Ford Mustang Dark Horse", year:2024, decade:"2020s", type:"Muscle Car", desc:"Track-focused S650 with 500 hp Coyote V8." },
+    { name:"Ford Mustang Mach-E GT", year:2023, decade:"2020s", type:"Electric", desc:"Performance trim with 480 hp and 3.7s 0–60." },
+    { name:"Ford F-150 Raptor R", year:2023, decade:"2020s", type:"Truck", desc:"700 hp Shelby Raptor rival with supercharged V8." },
+    { name:"Ford Explorer (7th Gen)", year:2024, decade:"2020s", type:"SUV", desc:"Rear-wheel-drive platform shared with Lincoln Aviator." },
+    { name:"Ford Ranger (3rd Gen)", year:2024, decade:"2020s", type:"Truck", desc:"All-new global Ranger with 2.3L EcoBoost or Raptor trim." },
+];
+
+const DECADES = ["1940s","1950s","1960s","1970s","1980s","1990s","2000s","2010s","2020s"];
+const TYPES   = [...new Set(MODELS.map(m => m.type))].sort();
+
+let activeDecade = "All";
+let activeType   = "All";
+let searchQuery  = "";
+
+function pillClass(type) {
+    return 'pill-' + type.toLowerCase().replace(/[\s\/]+/g, '-');
+}
+
+function typeColor(type) {
+    const map = {
+        "Sedan":"#7EC8E3","Coupe":"#A8E6CF","Muscle Car":"#FF6B6B",
+        "Sports Car":"#FFD700","Truck":"#D4A574","SUV":"#B5EAD7",
+        "Van":"#C7B3E5","Hatchback":"#FFDAC1","Convertible":"#FF9AA2",
+        "Wagon":"#E2D0A2","Electric":"#B5D5FF","Electric Truck":"#A8FFD8"
+    };
+    return map[type] || "#C8C8C8";
+}
+
+function buildFilters() {
+    const df = document.getElementById('decadeFilters');
+    const tf = document.getElementById('typeFilters');
+
+    [["All", df], ...DECADES.map(d => [d, df])].forEach(([label, container]) => {
+        if (label !== "All" || container === df) {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn' + (label === "All" && container === df ? ' active' : '');
+            btn.textContent = label;
+            btn.dataset.value = label;
+            btn.dataset.group = 'decade';
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#decadeFilters .filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeDecade = label;
+                render();
+            });
+            container.appendChild(btn);
+        }
+    });
+
+    // All button for decade already done; add All for type
+    const allType = document.createElement('button');
+    allType.className = 'filter-btn active';
+    allType.textContent = 'All';
+    allType.addEventListener('click', () => {
+        document.querySelectorAll('#typeFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        allType.classList.add('active');
+        activeType = 'All';
+        render();
+    });
+    tf.appendChild(allType);
+
+    TYPES.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn';
+        btn.textContent = t;
+        btn.style.setProperty('--hover-color', typeColor(t));
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('#typeFilters .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeType = t;
+            render();
+        });
+        tf.appendChild(btn);
+    });
+}
+
+function render() {
+    const q = searchQuery.toLowerCase();
+
+    let filtered = MODELS.filter(m => {
+        const matchDecade = activeDecade === "All" || m.decade === activeDecade;
+        const matchType   = activeType   === "All" || m.type   === activeType;
+        const matchSearch = !q || m.name.toLowerCase().includes(q) || m.type.toLowerCase().includes(q);
+        return matchDecade && matchType && matchSearch;
+    });
+
+    document.getElementById('statsBar').textContent =
+        `Showing ${filtered.length} of ${MODELS.length} models`;
+
+    const catalog = document.getElementById('catalog');
+    const noResults = document.getElementById('noResults');
+    catalog.innerHTML = '';
+    catalog.appendChild(noResults);
+
+    if (filtered.length === 0) {
+        noResults.style.display = 'block';
+        return;
+    }
+    noResults.style.display = 'none';
+
+    // Group by decade → type
+    const byDecade = {};
+    filtered.forEach(m => {
+        if (!byDecade[m.decade]) byDecade[m.decade] = {};
+        if (!byDecade[m.decade][m.type]) byDecade[m.decade][m.type] = [];
+        byDecade[m.decade][m.type].push(m);
+    });
+
+    DECADES.forEach(dec => {
+        if (!byDecade[dec]) return;
+        const section = document.createElement('div');
+        section.className = 'decade-section';
+
+        const count = Object.values(byDecade[dec]).flat().length;
+        section.innerHTML = `
+            <div class="decade-header">
+                <div class="decade-badge">${dec}</div>
+                <div class="decade-line"></div>
+                <div class="decade-count">${count} MODEL${count !== 1 ? 'S' : ''}</div>
+            </div>`;
+
+        // Sort types within decade
+        const sortedTypes = Object.keys(byDecade[dec]).sort();
+        sortedTypes.forEach(type => {
+            const group = document.createElement('div');
+            group.className = 'type-group';
+            group.innerHTML = `<div class="type-label">${type}</div>`;
+
+            const grid = document.createElement('div');
+            grid.className = 'card-grid';
+
+            byDecade[dec][type]
+                .sort((a,b) => a.year - b.year)
+                .forEach(m => {
+                    const card = document.createElement('div');
+                    card.className = 'car-card';
+                    card.innerHTML = `
+                        <div class="card-year">${m.year}</div>
+                        <div class="card-name">${m.name}</div>
+                        <div class="card-type-pill ${pillClass(m.type)}">${m.type}</div>
+                        <div class="card-desc">${m.desc}</div>`;
+                    grid.appendChild(card);
+                });
+
+            group.appendChild(grid);
+            section.appendChild(group);
+        });
+
+        catalog.appendChild(section);
+    });
+}
+
+// Init
+buildFilters();
+document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    render();
+});
+render();
+</script>
+</body>
+</html>
